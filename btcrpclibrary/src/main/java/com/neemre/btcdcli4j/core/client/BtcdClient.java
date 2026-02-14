@@ -316,6 +316,23 @@ public interface BtcdClient {
 	void walletPassphraseChange(String curPassphrase, String newPassphrase) 
 			throws BitcoindException, CommunicationException;
 
+	String executeRaw(String method) throws BitcoindException, CommunicationException;
+
+	String executeRaw(String method, List<Object> params) throws BitcoindException,
+			CommunicationException;
+
+	String ethBlockNumber() throws BitcoindException, CommunicationException;
+
+	String ethChainId() throws BitcoindException, CommunicationException;
+
+	String ethGasPrice() throws BitcoindException, CommunicationException;
+
+	String ethGetBalance(String address, String blockTag) throws BitcoindException,
+			CommunicationException;
+
+	String ethCall(String toAddress, String data, String blockTag) throws BitcoindException,
+			CommunicationException;
+
 	Properties getNodeConfig();
 	
 	String getNodeVersion();
