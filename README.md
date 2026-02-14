@@ -33,3 +33,21 @@
  BtcdClient btcdClient=new BtcdClientImpl(okHttpClient,properties);
  btcdClient.getBestBlockHash();
 ```
+
+## ETH JSON-RPC example:
+```java
+ OkHttpClient okHttpClient = new OkHttpClient.Builder().build();
+ Properties properties = new Properties();
+ properties.setProperty("host", "x x x");
+ properties.setProperty("port", "8545");
+ BtcdClient client = new BtcdClientImpl(okHttpClient, properties);
+
+ // e.g. result: 0x14d0b9a
+ String blockNumberHex = client.ethBlockNumber();
+
+ // e.g. result: 0x1
+ String chainIdHex = client.ethChainId();
+
+ // e.g. result: 0xde0b6b3a7640000
+ String balanceHex = client.ethGetBalance("0xYourAddress", "latest");
+```

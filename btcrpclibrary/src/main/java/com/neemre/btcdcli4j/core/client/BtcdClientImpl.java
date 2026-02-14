@@ -1,6 +1,7 @@
 package com.neemre.btcdcli4j.core.client;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -1035,6 +1036,54 @@ public class BtcdClientImpl implements BtcdClient {
 			throws BitcoindException, CommunicationException {
 		List<Object> params = CollectionUtils.asList(curPassphrase, newPassphrase);
 		rpcClient.execute(Commands.WALLET_PASSPHRASE_CHANGE.getName(), params);
+	}
+
+	@Override
+	public String executeRaw(String method) throws BitcoindException, CommunicationException {
+		return rpcClient.execute(method);
+	}
+
+	@Override
+	public String executeRaw(String method, List<Object> params) throws BitcoindException,
+			CommunicationException {
+		return rpcClient.execute(method, params);
+	}
+
+	@Override
+	public String ethBlockNumber() throws BitcoindException, CommunicationException {
+		String blockNumberJson = rpcClient.execute("eth_blockNumber");
+		return rpcClient.getParser().parseString(blockNumberJson);
+	}
+
+	@Override
+	public String ethChainId() throws BitcoindException, CommunicationException {
+		String chainIdJson = rpcClient.execute("eth_chainId");
+		return rpcClient.getParser().parseString(chainIdJson);
+	}
+
+	@Override
+	public String ethGasPrice() throws BitcoindException, CommunicationException {
+		String gasPriceJson = rpcClient.execute("eth_gasPrice");
+		return rpcClient.getParser().parseString(gasPriceJson);
+	}
+
+	@Override
+	public String ethGetBalance(String address, String blockTag) throws BitcoindException,
+			CommunicationException {
+		List<Object> params = CollectionUtils.asList(address, blockTag);
+		String balanceJson = rpcClient.execute("eth_getBalance", params);
+		return rpcClient.getParser().parseString(balanceJson);
+	}
+
+	@Override
+	public String ethCall(String toAddress, String data, String blockTag)
+			throws BitcoindException, CommunicationException {
+		Map<String, String> txObject = new HashMap<>();
+		txObject.put("to", toAddress);
+		txObject.put("data", data);
+		List<Object> params = CollectionUtils.asList(txObject, blockTag);
+		String callResultJson = rpcClient.execute("eth_call", params);
+		return rpcClient.getParser().parseString(callResultJson);
 	}
 
 	@Override
